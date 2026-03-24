@@ -12,3 +12,4 @@ C:\Users\p.cascudo\Documents\Tetris\Tetris\obj\Debug\net8.0\refint\Tetris.dll
 C:\Users\p.cascudo\Documents\Tetris\Tetris\obj\Debug\net8.0\Tetris.pdb
 C:\Users\p.cascudo\Documents\Tetris\Tetris\obj\Debug\net8.0\Tetris.genruntimeconfig.cache
 C:\Users\p.cascudo\Documents\Tetris\Tetris\obj\Debug\net8.0\ref\Tetris.dll
+C:\Users\p.cascudo\Documents\Tetris\Tetris\obj\Debug\net8.0\Tetris.sourcelink.json

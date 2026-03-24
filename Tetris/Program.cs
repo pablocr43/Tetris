@@ -126,7 +126,9 @@ class Tetris
             }
 
             Dibujar();
-            Thread.Sleep(16); // ~60 FPS para input responsivo
+
+            // Control de FPS (~60 FPS para input responsivo)
+            Thread.Sleep(16);
         }
 
         PantallaGameOver();
@@ -417,25 +419,38 @@ class Tetris
     {
         Console.SetCursorPosition(0, 0);
 
-        // Marco superior
+        // Marco superior - Línea 1
         Console.ForegroundColor = ConsoleColor.White;
         Console.WriteLine("╔══════════╦══════════════════════════════════╗");
-        Console.WriteLine($"║  TETRIS  ║  Score: {puntuacion,6}  Lines: {lineas,3} ║");
-        Console.WriteLine($"║  Nivel {nivel,2} ║  [P]Pausa [C]Hold [ESC]Salir    ║");
+
+        // Línea 2 - Título y score
+        Console.Write("║  ");
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.Write("TETRIS");
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.Write($"  ║  Score: {puntuacion,6}  Lines: {lineas,3} ║");
+        Console.WriteLine();
+
+        // Línea 3 - Nivel y controles
+        Console.Write($"║  Nivel {nivel,2}  ║  [P]Pause [C]Hold [ESC]Exit    ║");
+        Console.WriteLine();
+
+        // Línea 4 - Separador
         Console.WriteLine("╠══════════╬══════════════════════════════════╣");
 
-        // Área de juego
-        for (int y = 2; y < ALTO; y++) // Ocultar 2 primeras filas
+        // Área de juego - 20 líneas visibles (filas 2-21 del tablero)
+        for (int y = 2; y < ALTO; y++)
         {
-            Console.Write("║ ");
-
-            // Siguiente pieza preview (filas 2-7)
-            if (y >= 3 && y < 9)
+            // Preview de siguiente pieza (filas 3-6) o espacio vacío
+            if (y >= 3 && y <= 6)
             {
                 int previewY = y - 3;
-                for (int x = 0; x < 6; x++)
+                Console.Write("║ ");
+
+                // Dibujar preview de 4x4
+                for (int px = 0; px < 4; px++)
                 {
-                    if (x < 4 && previewY < 4 && siguientePieza[previewY, x] != 0)
+                    if (previewY < 4 && siguientePieza[previewY, px] != 0)
                     {
                         Console.ForegroundColor = colorSiguientePieza;
                         Console.Write("[]");
@@ -445,27 +460,28 @@ class Tetris
                         Console.Write("  ");
                     }
                 }
+                Console.Write("  ║"); // 2 espacios de padding + borde
             }
             else if (y == 2)
             {
+                // Etiqueta NEXT
                 Console.ForegroundColor = ConsoleColor.Gray;
-                Console.Write("NEXT");
-                Console.Write("  ");
+                Console.Write("║ NEXT     ║"); // 9 caracteres exactos
+                Console.ForegroundColor = ConsoleColor.White;
             }
             else
             {
-                Console.Write("      ");
+                // Espacio vacío en panel lateral
+                Console.Write("║          ║"); // 10 espacios + borde
             }
 
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.Write("║");
-
-            // Tablero principal
+            // Tablero principal (20 caracteres: 10 celdas × 2 caracteres "[]" o " .")
             for (int x = 0; x < ANCHO; x++)
             {
                 DibujarCelda(x, y);
             }
 
+            // Borde derecho
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("║");
         }
@@ -473,10 +489,10 @@ class Tetris
         // Marco inferior
         Console.WriteLine("╚══════════╩══════════════════════════════════╝");
 
-        // Controles
+        // Instrucciones
         Console.ForegroundColor = ConsoleColor.Gray;
-        Console.WriteLine(" [←][→]Mover  [↓]Bajar  [↑/X]Rotar  [Z]Rotar↺");
-        Console.WriteLine(" [Espacio]HardDrop  [P]Pausa  [C]Hold  [R]Retry");
+        Console.WriteLine("[←][→]Move  [↓]SoftDrop  [↑/X]Rotate  [Z]Rotate↺");
+        Console.WriteLine("[Space]HardDrop  [P]Pause  [C]Hold  [R]Retry");
 
         if (pausa)
         {
@@ -533,15 +549,15 @@ class Tetris
 
         Console.ForegroundColor = ConsoleColor.White;
         Console.WriteLine($"    ║                                                  ║");
-        Console.WriteLine($"    ║           Puntuación final: {puntuacion,6}                 ║");
-        Console.WriteLine($"    ║           Líneas limpiadas: {lineas,3}                  ║");
-        Console.WriteLine($"    ║           Nivel alcanzado:  {nivel,2}                  ║");
+        Console.WriteLine($"    ║           Final Score: {puntuacion,6}                    ║");
+        Console.WriteLine($"    ║           Lines Cleared: {lineas,3}                     ║");
+        Console.WriteLine($"    ║           Level Reached: {nivel,2}                    ║");
         Console.WriteLine($"    ║                                                  ║");
 
         Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine(@"    ║                                                  ║
-    ║         Presiona R para jugar de nuevo           ║
-    ║              o ESC para salir                    ║
+    ║         Press R to play again                    ║
+    ║         Press ESC to exit                          ║
     ║                                                  ║
     ╚══════════════════════════════════════════════════╝");
 
